@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for You ♡</title>
+<style>
+:root{--cream:#fff8d9;--gold:#e9b83f;--deep:#bd8b17;--ink:#80601b;--paper:#fffdf2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background-color:var(--cream);background-image:radial-gradient(#f4d77b 1px,transparent 1px),radial-gradient(#f8e8aa 1px,transparent 1px);background-size:23px 23px,37px 37px;background-position:0 0,12px 15px;overflow-x:hidden}
+body:before{content:"♡  ✧  ♡  ✿  ♡  ✧  ♡  ✿  ♡";position:fixed;inset:0;pointer-events:none;color:#e9c85f;opacity:.25;font-size:25px;line-height:4.5;letter-spacing:15px;word-break:break-all;z-index:0}
+main{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:24px 14px}
+.screen{width:min(100%,430px);text-align:center;animation:appear .55s ease both}
+.hidden{display:none!important}
+.card{background:rgba(255,253,242,.91);border:1.5px solid #e9ca70;border-radius:23px;padding:25px 20px;box-shadow:0 8px 22px #cda43b20}
+h1{font-size:clamp(22px,6vw,30px);line-height:1.2;color:#d7a321;margin:8px 0 12px;font-weight:900;text-shadow:1px 1px #fff}
+p{line-height:1.65;margin:9px 0;font-size:14px}
+.small{font-size:12px;color:#a78942}
+.duck{font-size:78px;line-height:1.2;display:block;margin:12px auto;filter:drop-shadow(0 7px 5px #d6a82d30);animation:bob 2s ease-in-out infinite}
+.sparkle{font-size:23px;letter-spacing:7px;margin:10px}
+button{border:1px solid #e6c45e;background:linear-gradient(#fff1ae,#ffdf76);color:#8b6819;border-radius:999px;padding:12px 22px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 4px 0 #d7b44f55;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.03)}button:active{transform:translateY(2px);box-shadow:none}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:260px;margin:17px auto 10px}
+.keypad button{border-radius:12px;padding:12px;font-size:16px;background:#fffdf4}
+.dots{font-size:23px;letter-spacing:9px;color:#d6aa36;min-height:30px}
+.message{white-space:pre-line;text-align:left;background:#fffdf3;border:1px solid #ecd78f;border-radius:15px;padding:16px 15px;font-size:13px;line-height:1.65;max-height:48vh;overflow:auto}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.actions button{font-size:12px}
+footer{position:fixed;bottom:10px;right:12px;background:#182b35;color:white;border-radius:18px;padding:6px 11px;font-size:10px;opacity:.85;z-index:3}
+.heart{position:fixed;z-index:0;animation:float 8s linear infinite;opacity:.6;pointer-events:none}
+@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+@keyframes float{from{transform:translateY(110vh) rotate(0deg)}to{transform:translateY(-15vh) rotate(360deg)}}
+@media(min-height:850px){.card{padding:30px 24px}.message{max-height:53vh}}
+</style>
+</head>
+<body>
+<main>
+<section class="screen" id="lock">
+ <div class="card">
+  <div class="sparkle">♡ ✧ ♡</div>
+  <h1>hallo sayanggg!!<br>ada kejutan nihh 🤍</h1>
+  <p>coba masukin passwordnya duluu hihi</p>
+  <div class="dots" id="dots">○ ○ ○ ○</div>
+  <div class="keypad">
+   <button onclick="key('1')">1</button><button onclick="key('2')">2</button><button onclick="key('3')">3</button>
+   <button onclick="key('4')">4</button><button onclick="key('5')">5</button><button onclick="key('6')">6</button>
+   <button onclick="key('7')">7</button><button onclick="key('8')">8</button><button onclick="key('9')">9</button>
+   <button onclick="clearCode()">⌫</button><button onclick="key('0')">0</button><button onclick="unlock()">♡</button>
+  </div>
+  <p class="small">clue: tanggal spesial kita 🤍</p>
+  <p class="small" id="hint"></p>
+ </div>
+</section>
+<section class="screen hidden" id="welcome">
+ <div class="sparkle">✧ ♡ ✧</div><span class="duck">🐥</span>
+ <h1>WAAAAAA!!<br>berhasil dibukaaa 🥺</h1>
+ <p>ternyata kamu masih inget passwordnya hihi.</p>
+ <button onclick="show('question')">tap disinii 🥺🤍</button>
+</section>
+<section class="screen hidden" id="question">
+ <span class="duck">🐥</span>
+ <h1>sayanggg, udah siap masukk ke tahun yang baru bareng aku??</h1>
+ <div class="actions">
+  <button onclick="show('yay')">OF COURSEEEE!</button>
+  <button onclick="show('yay')">hmm, pikir-pikir duluu</button>
+ </div>
+</section>
+<section class="screen hidden" id="yay">
+ <span class="duck">🧺</span>
+ <h1>YEAYYYY!!</h1>
+ <p>makasih udah mau buka kejutan kecil dari aku. sekarang siap-siap yaa, ada pesan spesial buat kamu 🤍</p>
+ <button onclick="show('letter1')">GASSS DIBUKA! ♡</button>
+</section>
+<section class="screen hidden" id="letter1">
+ <h1>HAPPY NEW YEAR 2027!!</h1>
+ <div class="message">selamat tahun baru sayanggg 🤍
+
+hi sayanggg, selamat tahun baru yaaa! akhirnya kita sampai juga di tahun yang baru. sebelum semuanya mulai lagi, aku mau menyampaikan sedikit hal yang mungkin belum sempat aku bilang.
+
+terima kasih sudah hadir dan menjadi bagian dari hari-hariku. terima kasih untuk setiap cerita, tawa, perhatian, dan hal-hal sederhana yang ternyata berarti banyak buat aku.
+
+semoga tahun ini membawa lebih banyak kebahagiaan, kesehatan, kesempatan baik, dan alasan untuk terus tersenyum. kalau nanti ada hari yang berat, semoga kita tetap punya kesabaran untuk saling mengerti dan menguatkan.
+
+aku berharap kita bisa terus tumbuh, belajar, dan membuat banyak kenangan indah bersama. satu per satu, pelan-pelan, tanpa harus selalu sempurna.
+
+aku sayang kamu. happy new year, my favorite person! 🤍</div>
+ <button onclick="show('letter2')">next surprise 💛</button>
+</section>
+<section class="screen hidden" id="letter2">
+ <h1>HAPPY NEW YEAR<br>SAYANGGG!!</h1>
+ <div class="message">semoga tahun ini jadi tahun yang lebih baik buat kita berdua.
+
+aku berharap semua hal yang sedang kamu perjuangkan bisa menemukan jalannya. semoga langkahmu dimudahkan, rezekimu dilancarkan, hatimu selalu diberi ketenangan, dan kamu dikelilingi orang-orang baik.
+
+kalau ada rencana yang belum berhasil, jangan buru-buru menyerah ya. mungkin memang butuh waktu lebih lama, tapi aku percaya kamu bisa melewatinya. jangan lupa istirahat, jaga diri, dan tetap bangga sama setiap kemajuan kecil yang sudah kamu buat.
+
+terima kasih sudah menjadi kamu. semoga di tahun yang baru ini kita punya lebih banyak cerita untuk dikenang, lebih banyak tawa, dan lebih banyak momen sederhana yang terasa istimewa.
+
+whatever this year brings, I hope we keep choosing kindness, patience, and each other. 🤍</div>
+ <button onclick="show('cheers')">next surprise 💛</button>
+</section>
+<section class="screen hidden" id="cheers">
+ <span class="duck">🥳</span>
+ <h1>CHEERS TO 2027!!</h1>
+ <p>makasih ya udah jadi salah satu cerita paling indah di hidup aku. semoga tahun ini penuh hal-hal baik, tawa, dan momen yang bisa kita simpan selamanya.</p>
+ <p>more laughter, more hugs, more memories, and more us! ♡</p>
+ <button onclick="show('final')">last one 🤍</button>
+</section>
+<section class="screen hidden" id="final">
+ <span class="duck">🐥</span>
+ <h1>LET'S MAKE<br>2027 UNFORGETTABLE!!</h1>
+ <p>tahun baru, cerita baru, tapi orang favoritku tetap kamu. semoga tahun ini jadi tahun yang luar biasa buat kita.</p>
+ <p><b>love you, always. ♡</b></p>
+ <button onclick="show('lock');code='';updateDots()">replay ♡</button>
+</section>
+</main>
+<footer>✦ made with love</footer>
+<script>
+let code='';
+const password='2027';
+function updateDots(){document.getElementById('dots').textContent=(code+'○○○○').slice(0,4).split('').join(' ')}
+function key(n){if(code.length<4){code+=n;updateDots();if(code.length===4)setTimeout(unlock,180)}}
+function clearCode(){code='';updateDots();document.getElementById('hint').textContent=''}
+function unlock(){if(code===password){show('welcome');document.getElementById('hint').textContent=''}else{document.getElementById('hint').textContent='hmm, coba lagi yaa 🤍';code='';updateDots()}}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+for(let i=0;i<13;i++){let e=document.createElement('div');e.className='heart';e.textContent=['♡','✧','♥','✿'][i%4];e.style.left=(i*8%100)+'%';e.style.animationDelay=(-i*1.7)+'s';e.style.fontSize=(14+i%3*6)+'px';document.body.appendChild(e)}
+updateDots();
+</script>
+</body></html>
